@@ -11,12 +11,12 @@ jobs:
         with:
           channel: stable
       - run: flutter create . --platforms=android --org com.theatesh --project-name oryn
-      - run: flutter pub add url_launcher shared_preferences dev:flutter_launcher_icons
+      - run: flutter pub add url_launcher shared_preferences http path_provider open_filex crypto dev:flutter_launcher_icons
       - run: |
           printf 'flutter_launcher_icons:\n  android: true\n  image_path: icon.png\n' > flutter_launcher_icons.yaml
           dart run flutter_launcher_icons
       - run: sed -i 's/android:label="oryn"/android:label="ORYN"/' android/app/src/main/AndroidManifest.xml
-      - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
+      - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>\n    <application|' android/app/src/main/AndroidManifest.xml
       - run: flutter build apk --release
       - run: cp build/app/outputs/flutter-apk/app-release.apk ORYN.apk
       - run: gh release create "v$GITHUB_RUN_NUMBER" ORYN.apk --title "ORYN $GITHUB_RUN_NUMBER" --notes "ORYN"
@@ -31,7 +31,7 @@ jobs:
         with:
           channel: stable
       - run: flutter create . --platforms=ios --org com.theatesh --project-name oryn
-      - run: flutter pub add url_launcher shared_preferences dev:flutter_launcher_icons
+      - run: flutter pub add url_launcher shared_preferences http path_provider open_filex crypto dev:flutter_launcher_icons
       - run: |
           printf 'flutter_launcher_icons:\n  ios: true\n  image_path: icon.png\n  remove_alpha_ios: true\n' > flutter_launcher_icons.yaml
           dart run flutter_launcher_icons
