@@ -1,5 +1,7 @@
 name: APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,7 +13,7 @@ jobs:
       - run: flutter create . --platforms=android --org com.theatesh --project-name oryn
       - run: sed -i 's/android:label="oryn"/android:label="ORYN"/' android/app/src/main/AndroidManifest.xml
       - run: flutter build apk --release
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ORYN-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+      - run: cp build/app/outputs/flutter-apk/app-release.apk ORYN.apk
+      - run: gh release create "v$GITHUB_RUN_NUMBER" ORYN.apk --title "ORYN $GITHUB_RUN_NUMBER" --notes "APK"
+        env:
+          GH_TOKEN: ${{ github.token }}
