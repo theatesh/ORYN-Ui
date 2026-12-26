@@ -5,6 +5,13 @@ const apps = [
   ['F-Droid', 'Açık kaynak uygulama mağazası', 'https://f-droid.org/F-Droid.apk'],
   ['VLC', 'Video oynatıcı', 'https://www.videolan.org/vlc/download-android.html'],
   ['Termux', 'Terminal', 'https://github.com/termux/termux-app/releases'],
+  ['Firefox', 'Tarayıcı', 'https://www.mozilla.org/firefox/browsers/mobile/android/'],
+  ['Telegram', 'Mesajlaşma', 'https://telegram.org/android'],
+  ['Signal', 'Güvenli mesajlaşma', 'https://signal.org/android/apk/'],
+  ['LocalSend', 'Wi-Fi ile dosya gönderme', 'https://localsend.org/download'],
+  ['Organic Maps', 'İnternetsiz harita', 'https://organicmaps.app'],
+  ['Lichess', 'Satranç', 'https://lichess.org/mobile'],
+  ['Aegis', 'Doğrulama kodları', 'https://getaegis.app'],
 ];
 
 void main() => runApp(MaterialApp(
