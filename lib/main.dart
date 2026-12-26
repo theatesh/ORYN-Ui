@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'download.dart';
 
 class App {
   final String name, desc, category, developer, url, site;
@@ -43,8 +43,6 @@ void toggleFavorite(String name) {
   favorites.value = next;
   prefs.setStringList('favorites', next.toList());
 }
-
-void open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 
 ThemeData theme(Brightness brightness) {
   final bg = brightness == Brightness.dark ? Colors.black : Colors.white;
@@ -295,7 +293,7 @@ class Detail extends StatelessWidget {
           Text(app.desc, textAlign: TextAlign.center),
           const SizedBox(height: 24),
           FilledButton.icon(
-            onPressed: () => open(app.url),
+            onPressed: () => startDownload(context, app.name, app.url),
             icon: const Icon(Icons.download),
             label: const Text('İndir'),
           ),
@@ -305,7 +303,7 @@ class Detail extends StatelessWidget {
           ListTile(
             title: const Text('Resmî site'),
             subtitle: Text(app.site),
-            onTap: () => open('https://${app.site}'),
+            onTap: () => openWeb('https://${app.site}'),
           ),
           ListTile(
             title: const Text('İndirme bağlantısını kopyala'),
