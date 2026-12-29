@@ -1,0 +1,12 @@
+[
+  ["F-Droid", "Açık kaynak uygulama mağazası", "Mağazalar", "F-Droid", "https://f-droid.org/F-Droid.apk", "f-droid.org"],
+  ["VLC", "Video oynatıcı", "Medya", "VideoLAN", "https://www.videolan.org/vlc/download-android.html", "videolan.org"],
+  ["Termux", "Terminal", "Araçlar", "Termux", "https://github.com/termux/termux-app/releases", "termux.dev"],
+  ["Firefox", "Tarayıcı", "İnternet", "Mozilla", "https://www.mozilla.org/firefox/browsers/mobile/android/", "mozilla.org"],
+  ["Telegram", "Mesajlaşma", "Mesajlaşma", "Telegram", "https://telegram.org/android", "telegram.org"],
+  ["Signal", "Güvenli mesajlaşma", "Mesajlaşma", "Signal Foundation", "https://signal.org/android/apk/", "signal.org"],
+  ["LocalSend", "Wi-Fi ile dosya gönderme", "Araçlar", "LocalSend", "https://localsend.org/download", "localsend.org"],
+  ["Organic Maps", "İnternetsiz harita", "Haritalar", "Organic Maps", "https://organicmaps.app", "organicmaps.app"],
+  ["Lichess", "Satranç", "Oyunlar", "lichess.org", "https://lichess.org/mobile", "lichess.org"],
+  ["Aegis", "Doğrulama kodları", "Güvenlik", "Beem Development", "https://getaegis.app", "getaegis.app"]
+]
